@@ -1,0 +1,52 @@
+{
+  "name": "devs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node src/database/initDb.js && npm run dev",
+    "db:create": "node create-database.js",
+    "db:setup": "node setup-database.js",
+    "db:seed": "node seed-database.js",
+    "server": "node server.js"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "prisma": "^6.19.0",
+    "tailwindcss": "^3.3.6",
+    "vite": "^5.0.8"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^5.15.1",
+    "@mui/material": "^5.17.1",
+    "@tanstack/react-query": "^5.76.1",
+    "bcryptjs": "^3.0.2",
+    "blockly": "^12.0.0",
+    "chart.js": "^4.5.1",
+    "dotenv": "^16.4.7",
+    "firebase": "^11.7.3",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "react": "^18.2.0",
+    "react-beautiful-dnd": "^13.1.1",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^18.2.0",
+    "react-google-recaptcha": "^3.1.0",
+    "react-router-dom": "^6.21.1",
+    "reactflow": "^11.11.4",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}

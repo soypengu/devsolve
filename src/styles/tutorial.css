@@ -1,0 +1,50 @@
+.tutorial-highlight {
+  position: relative;
+  z-index: 1000;
+  animation: pulse 2s infinite;
+}
+
+.tutorial-highlight::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background: var(--primary);
+  opacity: 0.2;
+  border-radius: 8px;
+  z-index: -1;
+}
+
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.4);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(var(--primary-rgb), 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0);
+  }
+}
+
+/* Estilos responsivos para el tutorial */
+@media (max-width: 640px) {
+  .tutorial-dialog {
+    width: 90vw !important;
+    margin: 1rem !important;
+  }
+  
+  .tutorial-stepper {
+    padding: 0 1rem;
+  }
+}

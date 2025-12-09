@@ -1,0 +1,50 @@
+DevSolve - Explicación técnica del sistema
+
+Arquitectura general
+- Frontend: React + Vite (puerto 5173/5174), proxy `/api` hacia el backend.
+- Backend: Node.js (HTTP nativo) en `http://localhost:3001/`, enrutamiento manual.
+- Base de datos: PostgreSQL vía `pg` con `DATABASE_URL` en `.env`. Cuando la BD no está disponible, el servidor usa persistencia local (archivos `.json`) como fallback para mantener funcionalidad.
+
+APIs principales
+- Autenticación:
+  - POST `/api/auth/register`: registra usuarios. Inserta en Postgres; si la BD falla, guarda en `users-data.json` y devuelve 201.
+  - POST `/api/auth/login`: valida usuario contra Postgres; si la BD falla, permite login de administrador con `adminaxel@gmail.com`/`admin` para no bloquear el acceso al panel.
+- Administración:
+  - GET `/api/admin/health`: verifica conexión a Postgres.
+  - GET `/api/admin/users`: lista usuarios con estadísticas y nivel Java (JOINs); si BD falla, usa datos semilla/fallback.
+  - POST/PUT/DELETE `/api/admin/users(/:id)`: CRUD de usuarios. En BD o fallback local.
+  - GET/POST/PUT/DELETE `/api/admin/activities(/:id)`: CRUD de actividades. En BD o fallback local.
+  - GET/POST/PUT/DELETE `/api/admin/achievements(/:id)`: CRUD de logros (BD).
+  - GET `/api/admin/statistics`: métricas agregadas. Si BD falla, devuelve valores por defecto.
+- Foro:
+  - GET `/api/forum/posts`: lista publicaciones.
+  - POST `/api/forum/posts`: crea publicación.
+  - POST `/api/forum/posts/:id/like`: alterna like.
+  - POST `/api/forum/posts/:id/comments`: agrega comentario.
+  - Persistencia: si BD está caída, el foro guarda en `forum-data.json`.
+
+Secciones de la web
+- Auth (login/registro): usa `authService` que llama a las APIs `/api/auth/*`. Guarda el usuario en `localStorage`.
+- Panel Admin (Usuarios, Publicaciones, Actividades, Logros, Estadísticas): cada tab consulta sus endpoints. Usuarios y Actividades soportan CRUD con fallback a archivos si la BD falla.
+- Foro: `Foro.jsx` interactúa con `forumApi` que llama a las rutas del backend para crear posts, likes y comentarios.
+
+BD (PostgreSQL)
+- Tablas: `users`, `user_stats`, `achievements`, `technologies`, `user_achievements`, `user_technologies`, `activities`.
+- Scripts: `database_init.sql` crea esquema; `seed-database.js` inserta datos iniciales.
+- Conexión: `.env/DATABASE_URL`. Si la autenticación falla, el backend no se cae: usa fallback.
+
+Fragmentos importantes
+- Registro con fallback (server.js):
+  - Inserta en BD; si falla, escribe en archivo `users-data.json` y retorna 201.
+- Foro API (server.js):
+  - Endpoints para posts/likes/comments con guardado en `forum-data.json` cuando BD no está disponible.
+- Usuarios con fallback (server.js):
+  - Si BD falla, devuelve lista semilla (admin y ejemplo) con estadísticas para que el panel no esté vacío.
+
+Cómo funciona y para qué es
+- El diseño garantiza que la app se mantenga operativa incluso si la BD no responde (ideal para pruebas y demo), sin pantallas vacías y con CRUD funcional.
+- Cuando la BD esté disponible y credenciales correctas, todo se ejecuta 100% contra PostgreSQL.
+
+Notas de operación
+- Para uso completo contra BD: configurar `.env` con credenciales válidas y ejecutar `npm run db:setup` + `npm run db:seed`.
+- Para desarrollo rápido: usar los fallbacks creados automáticamente.

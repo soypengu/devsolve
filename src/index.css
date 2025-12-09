@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #F5F7FA;
+}
+
+@layer components {
+  .nav-link {
+    @apply px-4 py-2 text-gray-600 hover:text-primary hover:bg-primary-light/5 rounded-md transition-all duration-200;
+  }
+  .nav-link.active {
+    @apply text-primary font-semibold bg-primary-light/10;
+  }
+  .experience-badge {
+    @apply flex items-center gap-2 bg-gradient-to-r from-primary-light/10 to-primary/5 px-4 py-2 rounded-full text-sm font-medium text-primary shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  .streak-badge {
+    @apply flex items-center gap-2 bg-gradient-to-r from-secondary-light to-white px-4 py-2 rounded-full text-sm font-medium text-primary-dark shadow-sm hover:shadow-md transition-shadow duration-200 border border-secondary;
+  }
+}
